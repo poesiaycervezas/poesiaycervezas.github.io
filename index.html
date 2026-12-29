@@ -44,6 +44,7 @@ input.caja{cursor:text}.caja::placeholder,.vacia{color:#5b6f9c;opacity:1}
 #quien{min-height:41px}
 #v-leer{position:fixed;inset:0;display:flex;flex-direction:column;background:#fff;z-index:2}
 .barra{position:relative;z-index:1;transform-origin:0 0;flex:none;height:52px;background:#2550a4;color:#fff;display:flex;align-items:center;gap:16px;padding:0 18px}
+.barra{transition:opacity .15s}.barra.oculta{opacity:0;transition:none}
 .barra .volver{margin:0;padding:14px 0;font-size:18px;flex:none}
 .barra p{flex:1;text-align:right;font:18px/1.2 M,NM,Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #hoja{flex:1;position:relative}#hoja iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -87,13 +88,21 @@ function ver(cual) {
   else window.scrollTo(0, cual === 'inicio' ? altura : 0);
   aPoemas = false;
 }
-// Al ampliar con los dedos, la franja sigue pegada arriba y del mismo tamaño.
-var ojo = window.visualViewport, barra = document.querySelector('.barra');
+// Al ampliar con los dedos, la franja se esconde y reaparece arriba, del mismo tamaño, al terminar.
+var ojo = window.visualViewport, barra = document.querySelector('.barra'), escala = 1, espera;
 function pegar() {
   var z = el('v-leer').hidden || ojo.scale < 1.01;
   barra.style.transform = z ? '' : 'translate(' + ojo.offsetLeft + 'px,' + ojo.offsetTop + 'px) scale(' + 1 / ojo.scale + ')';
 }
-if (ojo) { ojo.addEventListener('resize', pegar); ojo.addEventListener('scroll', pegar); }
+function mirar() {
+  if (Math.abs(ojo.scale - escala) > .001) {
+    escala = ojo.scale;
+    barra.classList.add('oculta');
+    clearTimeout(espera);
+    espera = setTimeout(function () { pegar(); barra.classList.remove('oculta'); }, 200);
+  } else if (!barra.classList.contains('oculta')) pegar();
+}
+if (ojo) { ojo.addEventListener('resize', mirar); ojo.addEventListener('scroll', mirar); }
 // Al volver a la lista, quita la ampliación.
 function sinZoom() {
   if (!ojo || ojo.scale < 1.01) return;
