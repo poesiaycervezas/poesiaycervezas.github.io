@@ -158,7 +158,7 @@ function cargar() {
   pedir().then(function (d) {
     var l = d.lecturas;
     el('cuando').textContent = [d.n ? 'Sesión ' + d.n : '', d.fecha || ''].filter(String).join(' · ');
-    el('quien').textContent = d.quien;
+    el('quien').textContent = d.quien || 'Muy pronto';
     pintarBoton(l ? 'Lecturas' : 'Lecturas: muy pronto', !l ? null : function () {
       if (l.id) leer('Lecturas', l.id); else location.href = 'https://drive.google.com/drive/folders/' + l.carpeta;
     });
