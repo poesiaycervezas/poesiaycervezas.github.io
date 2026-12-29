@@ -60,9 +60,6 @@ input.caja{cursor:text}.caja::placeholder,.vacia{color:#5b6f9c;opacity:1}
 .franja{flex:none;color:#2550a4;padding:14px 24px 9px}.franja h1{font:31px/1.1 B,NB,Arial,sans-serif;color:inherit}
 .cuerpo{flex:1;padding:22px 24px 24px}
 .rosa{background:#ff96bb}.amarillo{background:#ffc727}.verde{background:#95e4aa}.blanco{background:#faf9f9}
-.marca{flex:none;height:78px;position:relative;display:flex;align-items:center}.marca .casa{border:0;background:none;color:#ffc727;font:27px/1 G,NB,Arial,sans-serif;padding:16px 8px 10px 24px;cursor:pointer}
-.bloque{flex:1;width:100%;border:0;padding:16px 24px;display:flex;align-items:center;gap:18px;text-align:left;color:#2550a4;cursor:pointer}
-.bloque span{flex:1}.bloque b{display:block;font:34px/1.1 B,NB,Arial,sans-serif}.bloque i{display:block;font:18px/1.3 M,NM,Arial,sans-serif;margin-top:5px}.bloque svg{width:66px;flex:none}
 .pagina :focus-visible,.azul :focus-visible,.arriba :focus-visible{outline:3px solid #fff;outline-offset:-3px}.bloque:focus-visible,.lugar:focus-visible{outline-color:#17386f!important}
 .estacion{font:23px/1.1 B,NB,Arial,sans-serif;color:#ffc727;margin-bottom:3px}.estacion:not(:first-child){margin-top:14px}.estacion span{font-size:21px;margin-right:9px}
 .dia{display:grid;grid-template-columns:142px 1fr;min-height:50px;padding:9px 0 0;font:19px/1.2 M,NM,Arial,sans-serif}.dia b{display:block;font:20px/1.2 B,NB,Arial,sans-serif;overflow-wrap:anywhere}
@@ -77,6 +74,13 @@ input.caja{cursor:text}.caja::placeholder,.vacia{color:#5b6f9c;opacity:1}
 .pregunta{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;min-height:46px;padding:0;border:0;background:none;text-align:left;font:19px/1.2 B,NB,Arial,sans-serif;color:#ffc727;cursor:pointer}.pregunta i{font:26px/1 Arial,sans-serif;color:#fff}
 .preguntas p{font:17.5px/1.4 M,NM,Arial,sans-serif;margin:0 0 12px}
 #v-pasada h1{font:44px/1.05 B,NB,Arial,sans-serif}#v-pasada .volver{margin-bottom:12px}#v-pasada .lista h3{margin-top:0}#v-pasada .parte.dos{padding-top:34px}#v-pasada .parte .boton+.boton{margin-top:18px}
+.bloque{display:flex;flex-direction:column-reverse;align-items:flex-start;justify-content:space-between;gap:12px;min-height:186px;min-width:0;border:0;border-radius:16px;padding:16px 14px 12px;text-align:left;color:#2550a4;cursor:pointer}.bloque b{display:block;font:25px/1.1 B,NB,Arial,sans-serif}.bloque i{display:block;font:15.5px/1.3 M,NM,Arial,sans-serif;margin-top:4px;overflow-wrap:anywhere}.bloque svg{width:46px;flex:none}
+#v-menu{position:fixed;top:0;bottom:0;left:50%;width:100%;max-width:480px;transform:translateX(-50%);z-index:3;background:rgba(9,20,48,.72);color:#fff;overflow-y:auto}#v-menu .tira{background:#2550a4}.fichas{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px 18px;background:#2550a4}
+#v-menu .tira :focus-visible{outline:3px solid #fff;outline-offset:-3px}
+@media(max-width:359px){.fichas{gap:10px;padding:0 12px 14px}.bloque{padding:14px 11px 11px}.bloque b{font-size:22px}}
+.casa{position:absolute;left:50%;top:14px;height:48px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;border:0;background:none;color:#ffc727;font:17px/1 G,NB,Arial,sans-serif;white-space:nowrap;padding:0 4px;cursor:pointer}.casa svg{width:15.5px;height:13.7px;flex:none;transform:translateY(-1.8px)}.casa span{padding-top:3px}
+@media(max-width:359px){.casa{font-size:14px}}
+.arriba,#v-pasada .azul{padding-top:14px}.arriba .ham,#v-pasada .azul .ham{top:14px}.tira .volver,.arriba .volver,#v-pasada .volver{display:block;height:48px;padding:1px 12px 0 0;line-height:1;margin:0}.arriba h1,#v-pasada h1{margin-top:12px}
 </style>
 </head>
 <body>
@@ -90,18 +94,18 @@ input.caja{cursor:text}.caja::placeholder,.vacia{color:#5b6f9c;opacity:1}
     <div class="lista"><h3>Poemas subidos</h3><div id="poemas"></div></div>
   </section>
 </div>
-<div class="pagina" id="v-menu" hidden><div class="marca"><button class="casa" type="button">Poesía y Cervezas</button><button class="ham cerrar" type="button" aria-label="Cerrar el menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button></div><button class="bloque rosa" type="button" data-ir="calendario"><span><b>Calendario</b><i id="m-calendario"></i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 2.8v4M16 2.8v4"/><path d="M7.5 14h.01M12 14h.01M16.5 14h.01M7.5 17.5h.01M12 17.5h.01" stroke-width="2.2"/></svg></button><button class="bloque amarillo" type="button" data-ir="sesiones"><span><b>Sesiones</b><i id="m-sesiones"></i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.7-5-2-9-2v14c4 0 7 .3 9 2 2-1.7 5-2 9-2V4c-4 0-7 .3-9 2Zm0 0v14"/></svg></button><button class="bloque blanco" type="button" data-ir="quienes"><span><b>Quiénes somos</b><i id="m-quienes">Grupo de poesía.<br>Entrada libre</i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.600"/><path d="M2.500 20c.5-3.800 3-5.600 6.500-5.600s6 1.800 6.500 5.600M15.500 4.800a3.600 3.600 0 0 1 0 6.400M17.500 14.800c2.300.7 3.700 2.300 4 5.200"/></svg></button><button class="bloque verde" type="button" data-ir="contacto"><span><b>Contacto</b><i id="m-contacto">Escríbenos, síguenos<br>o ven a vernos</i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 17h-8l-5 4.2V17H4a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 4 4Z"/><path d="M7 8.6h10M7 12.4h6"/></svg></button></div>
-<div class="pagina" id="v-calendario" hidden><div class="tira"><button class="volver" type="button">‹ Volver</button><button class="ham" type="button" aria-label="Abrir el menú"><svg viewBox="0 0 30 30" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M3 7h24M3 15h24M3 23h24"/></svg></button></div><div class="franja rosa"><h1>Calendario</h1></div><div class="cuerpo"><div id="dias"></div></div></div>
-<div class="pagina" id="v-sesiones" hidden><div class="tira"><button class="volver" type="button">‹ Volver</button><button class="ham" type="button" aria-label="Abrir el menú"><svg viewBox="0 0 30 30" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M3 7h24M3 15h24M3 23h24"/></svg></button></div><div class="franja amarillo"><h1>Sesiones</h1></div><div class="cuerpo"><div class="anos" id="anos" role="tablist" aria-label="Temporadas"></div><div id="filas"></div></div></div>
-<div class="pagina" id="v-quienes" hidden><div class="tira"><button class="volver" type="button">‹ Volver</button><button class="ham" type="button" aria-label="Abrir el menú"><svg viewBox="0 0 30 30" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M3 7h24M3 15h24M3 23h24"/></svg></button></div><div class="franja blanco"><h1>Quiénes somos</h1></div><div class="cuerpo"><p class="entrada">Poesía y Cervezas es un ciclo de reuniones entre aficionadxs a la poesía en Sevilla. Es una iniciativa autogestionada, horizontal y sin ánimo de lucro.</p><p class="entrada">Un viernes al mes, de 18:30 a 21:30 h, en la librería El Club de los Raros.</p><div class="preguntas"><div><button class="pregunta" type="button" aria-expanded="false">¿Cuál es su contenido?<i aria-hidden="true">+</i></button><div hidden><p>Las sesiones se dividen en dos bloques. El primero es una charla y lectura sobre la obra de unx autorx, que en ocasiones nos acompaña. En el segundo, quien quiera lee un poema propio o de unx poeta que le guste.</p></div></div><div><button class="pregunta" type="button" aria-expanded="false">¿Cuál es su público?<i aria-hidden="true">+</i></button><div hidden><p>Aficionadxs a la poesía en general: lectores más y menos voraces, escritores noveles y profesionales. Es un espacio seguro, feminista y LGTBIQ+.</p></div></div><div><button class="pregunta" type="button" aria-expanded="false">¿Hay que pagar algo?<i aria-hidden="true">+</i></button><div hidden><p>No, es totalmente gratis. Puedes contribuir con la librería, que es social y circular, tomando algo o comprando un libro.</p></div></div><div><button class="pregunta" type="button" aria-expanded="false">¿Hay que inscribirse antes?<i aria-hidden="true">+</i></button><div hidden><p>No, basta con que acudas. Se agradece que nos avises por Instagram.</p></div></div><div><button class="pregunta" type="button" aria-expanded="false">¿Hay que prepararse algo?<i aria-hidden="true">+</i></button><div hidden><p>No tienes que leer ni saber nada previamente. Participar es voluntario.</p></div></div><div><button class="pregunta" type="button" aria-expanded="false">¿Puedo llegar tarde o salir?<i aria-hidden="true">+</i></button><div hidden><p>Sí, pero intenta no interrumpir la sesión, por favor.</p></div></div><div><button class="pregunta" type="button" aria-expanded="false">¿Puedo beber durante la sesión?<i aria-hidden="true">+</i></button><div hidden><p>Sí. Hay café, agua, refrescos y cerveza desde 1,5 €.</p></div></div><div><button class="pregunta" type="button" aria-expanded="false">¿Presentáis libros?<i aria-hidden="true">+</i></button><div hidden><p>De manera puntual organizamos charlas con autorxs que acaban de publicar un libro. Intentamos que sean conversaciones distendidas y extensas que se alejan del formato habitual de presentaciones estándar.</p><p>Tienen prioridad lxs autorxs de la comunidad con una asistencia continuada y, en segundo lugar, poetas consagradxs que son de interés común.</p><p>Pero si acabas de publicar un libro y te interesa, no dudes en ponerte en contacto y veremos si tenemos alguna fecha disponible.</p></div></div></div></div></div>
-<div class="pagina" id="v-contacto" hidden><div class="tira"><button class="volver" type="button">‹ Volver</button><button class="ham" type="button" aria-label="Abrir el menú"><svg viewBox="0 0 30 30" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M3 7h24M3 15h24M3 23h24"/></svg></button></div><div class="franja verde"><h1>Contacto</h1></div><div class="cuerpo"><a class="fila" href="https://www.instagram.com/poesia_y_cervezas" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M16.8 7.2h.01"/></svg><b>Instagram</b><span aria-hidden="true">›</span></a><a class="fila" href="https://whatsapp.com/channel/0029VafGApMHwXb3JAxmwO1d" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 17h-8l-5 4.2V17H4a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 4 4Z"/><path d="M7 8.6h10M7 12.4h6"/></svg><b>WhatsApp</b><span aria-hidden="true">›</span></a><a class="fila" href="mailto:poesiaycervezas@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><b>Correo</b><span aria-hidden="true">›</span></a><a class="fila" href="contacto.vcf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.6-4 3.6-6 7.5-6s6.900 2 7.500 6"/></svg><b>Guardar contacto</b><span aria-hidden="true">›</span></a><a class="lugar" href="https://www.google.com/maps/dir/?api=1&amp;destination=La%20librer%C3%ADa%20de%20El%20Club%20de%20los%20Raros%3A%20Libros%202%C2%AA%20mano%2C%20Alameda%20de%20H%C3%A9rcules%2C%2025%2C%20Casco%20Antiguo%2C%2041002%20Sevilla%2C%20Spain" target="_blank" rel="noopener"><span><b>Cómo llegar</b><strong>El Club de los Raros</strong><i>Alameda de Hércules, 25<br>Entrada por C/ Calatrava</i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.500s7-6.200 7-11.800a7 7 0 1 0-14 0c0 5.600 7 11.800 7 11.800Z"/><circle cx="12" cy="9.700" r="2.600"/></svg></a></div></div>
-<div id="v-pasada" hidden><div class="azul"><button class="ham" type="button" aria-label="Abrir el menú"><svg viewBox="0 0 30 30" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M3 7h24M3 15h24M3 23h24"/></svg></button><button class="volver" type="button">‹ Volver</button><h1 id="s-n"></h1><p class="cuando" id="s-fecha"></p></div>
+<div id="v-menu" role="dialog" aria-modal="true" aria-label="Menú" hidden><div class="tira"><button class="casa" type="button" aria-label="Poesía y Cervezas, ir al inicio"><span>Poesía y Cervezas</span></button><button class="ham cerrar" type="button" aria-label="Cerrar el menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button></div><div class="fichas"><button class="bloque rosa" type="button" data-ir="calendario"><span><b>Calendario</b><i id="m-calendario"></i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 2.8v4M16 2.8v4"/><path d="M7.5 14h.01M12 14h.01M16.5 14h.01M7.5 17.5h.01M12 17.5h.01" stroke-width="2.2"/></svg></button><button class="bloque amarillo" type="button" data-ir="sesiones"><span><b>Sesiones</b><i id="m-sesiones"></i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.7-5-2-9-2v14c4 0 7 .3 9 2 2-1.7 5-2 9-2V4c-4 0-7 .3-9 2Zm0 0v14"/></svg></button><button class="bloque blanco" type="button" data-ir="quienes"><span><b>Quiénes somos</b><i id="m-quienes">Grupo de poesía.<br>Entrada libre</i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.600"/><path d="M2.500 20c.5-3.800 3-5.600 6.500-5.600s6 1.800 6.500 5.600M15.500 4.800a3.600 3.600 0 0 1 0 6.400M17.500 14.800c2.300.7 3.700 2.300 4 5.200"/></svg></button><button class="bloque verde" type="button" data-ir="contacto"><span><b>Contacto</b><i id="m-contacto">Escríbenos, síguenos<br>o ven a vernos</i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 17h-8l-5 4.2V17H4a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 4 4Z"/><path d="M7 8.6h10M7 12.4h6"/></svg></button></div></div>
+<div class="pagina" id="v-calendario" hidden><div class="tira"><button class="volver" type="button">‹ Volver</button><button class="casa" type="button" aria-label="Poesía y Cervezas, ir al inicio"><span>Poesía y Cervezas</span></button><button class="ham" type="button" aria-label="Abrir el menú"><svg viewBox="0 0 30 30" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M3 7h24M3 15h24M3 23h24"/></svg></button></div><div class="franja rosa"><h1>Calendario</h1></div><div class="cuerpo"><div id="dias"></div></div></div>
+<div class="pagina" id="v-sesiones" hidden><div class="tira"><button class="volver" type="button">‹ Volver</button><button class="casa" type="button" aria-label="Poesía y Cervezas, ir al inicio"><span>Poesía y Cervezas</span></button><button class="ham" type="button" aria-label="Abrir el menú"><svg viewBox="0 0 30 30" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M3 7h24M3 15h24M3 23h24"/></svg></button></div><div class="franja amarillo"><h1>Sesiones</h1></div><div class="cuerpo"><div class="anos" id="anos" role="tablist" aria-label="Temporadas"></div><div id="filas"></div></div></div>
+<div class="pagina" id="v-quienes" hidden><div class="tira"><button class="volver" type="button">‹ Volver</button><button class="casa" type="button" aria-label="Poesía y Cervezas, ir al inicio"><span>Poesía y Cervezas</span></button><button class="ham" type="button" aria-label="Abrir el menú"><svg viewBox="0 0 30 30" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M3 7h24M3 15h24M3 23h24"/></svg></button></div><div class="franja blanco"><h1>Quiénes somos</h1></div><div class="cuerpo"><p class="entrada">Poesía y Cervezas es un ciclo de reuniones entre aficionadxs a la poesía en Sevilla. Es una iniciativa autogestionada, horizontal y sin ánimo de lucro.</p><p class="entrada">Un viernes al mes, de 18:30 a 21:30 h, en la librería El Club de los Raros.</p><div class="preguntas"><div><button class="pregunta" type="button" aria-expanded="false">¿Cuál es su contenido?<i aria-hidden="true">+</i></button><div hidden><p>Las sesiones se dividen en dos bloques. El primero es una charla y lectura sobre la obra de unx autorx, que en ocasiones nos acompaña. En el segundo, quien quiera lee un poema propio o de unx poeta que le guste.</p></div></div><div><button class="pregunta" type="button" aria-expanded="false">¿Cuál es su público?<i aria-hidden="true">+</i></button><div hidden><p>Aficionadxs a la poesía en general: lectores más y menos voraces, escritores noveles y profesionales. Es un espacio seguro, feminista y LGTBIQ+.</p></div></div><div><button class="pregunta" type="button" aria-expanded="false">¿Hay que pagar algo?<i aria-hidden="true">+</i></button><div hidden><p>No, es totalmente gratis. Puedes contribuir con la librería, que es social y circular, tomando algo o comprando un libro.</p></div></div><div><button class="pregunta" type="button" aria-expanded="false">¿Hay que inscribirse antes?<i aria-hidden="true">+</i></button><div hidden><p>No, basta con que acudas. Se agradece que nos avises por Instagram.</p></div></div><div><button class="pregunta" type="button" aria-expanded="false">¿Hay que prepararse algo?<i aria-hidden="true">+</i></button><div hidden><p>No tienes que leer ni saber nada previamente. Participar es voluntario.</p></div></div><div><button class="pregunta" type="button" aria-expanded="false">¿Puedo llegar tarde o salir?<i aria-hidden="true">+</i></button><div hidden><p>Sí, pero intenta no interrumpir la sesión, por favor.</p></div></div><div><button class="pregunta" type="button" aria-expanded="false">¿Puedo beber durante la sesión?<i aria-hidden="true">+</i></button><div hidden><p>Sí. Hay café, agua, refrescos y cerveza desde 1,5 €.</p></div></div><div><button class="pregunta" type="button" aria-expanded="false">¿Presentáis libros?<i aria-hidden="true">+</i></button><div hidden><p>De manera puntual organizamos charlas con autorxs que acaban de publicar un libro. Intentamos que sean conversaciones distendidas y extensas que se alejan del formato habitual de presentaciones estándar.</p><p>Tienen prioridad lxs autorxs de la comunidad con una asistencia continuada y, en segundo lugar, poetas consagradxs que son de interés común.</p><p>Pero si acabas de publicar un libro y te interesa, no dudes en ponerte en contacto y veremos si tenemos alguna fecha disponible.</p></div></div></div></div></div>
+<div class="pagina" id="v-contacto" hidden><div class="tira"><button class="volver" type="button">‹ Volver</button><button class="casa" type="button" aria-label="Poesía y Cervezas, ir al inicio"><span>Poesía y Cervezas</span></button><button class="ham" type="button" aria-label="Abrir el menú"><svg viewBox="0 0 30 30" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M3 7h24M3 15h24M3 23h24"/></svg></button></div><div class="franja verde"><h1>Contacto</h1></div><div class="cuerpo"><a class="fila" href="https://www.instagram.com/poesia_y_cervezas" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M16.8 7.2h.01"/></svg><b>Instagram</b><span aria-hidden="true">›</span></a><a class="fila" href="https://whatsapp.com/channel/0029VafGApMHwXb3JAxmwO1d" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 17h-8l-5 4.2V17H4a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 4 4Z"/><path d="M7 8.6h10M7 12.4h6"/></svg><b>WhatsApp</b><span aria-hidden="true">›</span></a><a class="fila" href="mailto:poesiaycervezas@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><b>Correo</b><span aria-hidden="true">›</span></a><a class="fila" href="contacto.vcf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.6-4 3.6-6 7.5-6s6.900 2 7.500 6"/></svg><b>Guardar contacto</b><span aria-hidden="true">›</span></a><a class="lugar" href="https://www.google.com/maps/dir/?api=1&amp;destination=La%20librer%C3%ADa%20de%20El%20Club%20de%20los%20Raros%3A%20Libros%202%C2%AA%20mano%2C%20Alameda%20de%20H%C3%A9rcules%2C%2025%2C%20Casco%20Antiguo%2C%2041002%20Sevilla%2C%20Spain" target="_blank" rel="noopener"><span><b>Cómo llegar</b><strong>El Club de los Raros</strong><i>Alameda de Hércules, 25<br>Entrada por C/ Calatrava</i></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.500s7-6.200 7-11.800a7 7 0 1 0-14 0c0 5.600 7 11.800 7 11.800Z"/><circle cx="12" cy="9.700" r="2.600"/></svg></a></div></div>
+<div id="v-pasada" hidden><div class="azul"><button class="ham" type="button" aria-label="Abrir el menú"><svg viewBox="0 0 30 30" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M3 7h24M3 15h24M3 23h24"/></svg></button><button class="casa" type="button" aria-label="Poesía y Cervezas, ir al inicio"><span>Poesía y Cervezas</span></button><button class="volver" type="button">‹ Volver</button><h1 id="s-n"></h1><p class="cuando" id="s-fecha"></p></div>
   <div class="pestanas" role="tablist"><button class="pestana uno" id="q1" type="button" role="tab" aria-controls="t1" aria-selected="true">Primera parte<b id="s-quien"></b></button><button class="pestana dos" id="q2" type="button" role="tab" aria-controls="t2" aria-selected="false">Segunda parte<b>Lectura abierta</b></button></div>
   <section class="parte uno" id="t1" role="tabpanel" aria-labelledby="q1"><div id="s-textos"></div></section>
   <section class="parte dos" id="t2" role="tabpanel" aria-labelledby="q2" hidden><div class="lista"><h3>Poemas subidos</h3><div id="s-poemas"></div></div></section>
 </div>
 <div id="v-sube" hidden>
-  <div class="arriba"><button class="ham" type="button" aria-label="Abrir el menú"><svg viewBox="0 0 30 30" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M3 7h24M3 15h24M3 23h24"/></svg></button><button class="volver" type="button">‹ Volver</button><h1>Sube tu poema</h1></div>
+  <div class="arriba"><button class="ham" type="button" aria-label="Abrir el menú"><svg viewBox="0 0 30 30" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M3 7h24M3 15h24M3 23h24"/></svg></button><button class="casa" type="button" aria-label="Poesía y Cervezas, ir al inicio"><span>Poesía y Cervezas</span></button><button class="volver" type="button">‹ Volver</button><h1>Sube tu poema</h1></div>
   <div class="abajo">
     <label class="campo" for="nombre">Tu nombre</label><input class="caja" id="nombre" type="text" maxlength="80" autocomplete="name" placeholder="Escribe tu nombre">
     <span class="campo">El poema</span><input id="archivo" type="file"><label class="caja vacia" id="elegido" for="archivo">Elegir archivo</label>
@@ -109,7 +113,7 @@ input.caja{cursor:text}.caja::placeholder,.vacia{color:#5b6f9c;opacity:1}
   </div>
 </div>
 <div id="v-listo" hidden>
-  <div class="arriba"><button class="ham" type="button" aria-label="Abrir el menú"><svg viewBox="0 0 30 30" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M3 7h24M3 15h24M3 23h24"/></svg></button><button class="volver" type="button">‹ Volver</button><h1>¡Listo!</h1></div>
+  <div class="arriba"><button class="ham" type="button" aria-label="Abrir el menú"><svg viewBox="0 0 30 30" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M3 7h24M3 15h24M3 23h24"/></svg></button><button class="casa" type="button" aria-label="Poesía y Cervezas, ir al inicio"><span>Poesía y Cervezas</span></button><button class="volver" type="button">‹ Volver</button><h1>¡Listo!</h1></div>
   <div class="abajo"><h3>Tu poema ya está subido.</h3><p class="texto">Lo verás en «Poemas subidos», con tu nombre.</p><button class="boton" id="ver" type="button">Ver los poemas</button></div>
 </div>
 <div id="v-leer" hidden><div class="barra"><button class="volver" type="button">‹ Volver</button><p id="titulo"></p></div><div id="hoja"></div></div>
@@ -123,14 +127,27 @@ var VISTAS = ['inicio', 'menu', 'calendario', 'sesiones', 'pasada', 'quienes', '
 var ahora = { v: 'inicio' }, alturas = {}, aPoemas = false;
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 function mismo(e) { return e.v + (e.id || ''); }
+// Al volver o al actualizar la página, deja la pestaña y la temporada que estaban elegidas.
+function reponer(e) {
+  if (e.v === 'inicio' && !aPoemas) parte(e.parte || 1, 'p', 's');
+  if (e.v === 'pasada') parte(e.parte || 1, 'q', 't');
+  if (e.v === 'sesiones' && e.temporada && e.temporada !== elegido) { elegido = e.temporada; pintarTodas(todas.map(function (s) { return [s.id, s.n, s.dia, s.quien, s.invitado]; })); }
+}
 // Enseña una pantalla. Al volver a una que ya se ha visto, la deja a la altura en la que estaba.
 function ver(e, atras) {
   if (ahora.v !== 'leer') alturas[mismo(ahora)] = window.scrollY;
   if (ahora.v === 'leer' && e.v !== 'leer') { el('hoja').textContent = ''; sinZoom(); }
   if (e.v === 'pasada' && mismo(e) !== mismo(ahora) && !(atras && el('v-pasada').dataset.id === e.id)) abrirPasada(e.id);
   if (e.v === 'leer') hoja(e.titulo, e.id);
+  if (atras) reponer(e);
+  // El menú se abre encima de la página en la que se está, que se queda detrás.
+  var bajo = e.v === 'menu' ? e.bajo || { v: 'inicio' } : null;
+  if (bajo && ahora.v === 'inicio' && bajo.v !== 'inicio') ver(bajo, true);
   ahora = e;
-  VISTAS.forEach(function (v) { el('v-' + v).hidden = v !== e.v; });
+  VISTAS.forEach(function (v) { el('v-' + v).hidden = v !== e.v && !(bajo && v === bajo.v); el('v-' + v).inert = !!bajo && v !== 'menu'; });
+  document.body.style.overflow = bajo ? 'hidden' : '';
+  if (bajo) return;
+  if (e.v === 'leer' && ojo && !mirando) { antesOjo = ''; pegar(); mirar(); }
   if (e.v === 'inicio' && aPoemas) el('poemas').scrollIntoView({ block: 'center' });
   else window.scrollTo(0, atras && alturas[mismo(e)] || 0);
   aPoemas = false;
@@ -141,15 +158,22 @@ function pegar() {
   var z = el('v-leer').hidden || ojo.scale < 1.01;
   barra.style.transform = z ? '' : 'translate(' + ojo.offsetLeft + 'px,' + ojo.offsetTop + 'px) scale(' + 1 / ojo.scale + ')';
 }
+// En cada fotograma mira si la ampliación o la posición han cambiado. Si cambian, la franja se esconde hasta que todo está quieto.
+var antesOjo = '', mirando = false;
 function mirar() {
-  if (Math.abs(ojo.scale - escala) > .001) {
-    escala = ojo.scale;
-    barra.classList.add('oculta');
-    clearTimeout(espera);
-    espera = setTimeout(function () { pegar(); barra.classList.remove('oculta'); }, 200);
-  } else if (!barra.classList.contains('oculta')) pegar();
+  mirando = !el('v-leer').hidden;
+  if (!mirando) return;
+  var nuevo = [ojo.scale.toFixed(3), Math.round(ojo.offsetLeft), Math.round(ojo.offsetTop)].join();
+  if (nuevo !== antesOjo) {
+    if (antesOjo && (ojo.scale > 1.01 || escala > 1.01)) {
+      barra.classList.add('oculta');
+      clearTimeout(espera);
+      espera = setTimeout(function () { pegar(); barra.classList.remove('oculta'); }, 350);
+    }
+    antesOjo = nuevo; escala = ojo.scale;
+  }
+  requestAnimationFrame(mirar);
 }
-if (ojo) { ojo.addEventListener('resize', mirar); ojo.addEventListener('scroll', mirar); }
 // Al volver a la lista, quita la ampliación.
 function sinZoom() {
   if (!ojo || ojo.scale < 1.01) return;
@@ -161,16 +185,20 @@ function sinZoom() {
 function parte(n, p, t) {
   [1, 2].forEach(function (x) { el(t + x).hidden = x !== n; el(p + x).setAttribute('aria-selected', x === n); });
 }
-[['p', 's'], ['q', 't']].forEach(function (j) { [1, 2].forEach(function (n) { el(j[0] + n).onclick = function () { parte(n, j[0], j[1]); }; }); });
+[['p', 's'], ['q', 't']].forEach(function (j) { [1, 2].forEach(function (n) { el(j[0] + n).onclick = function () { parte(n, j[0], j[1]); anotar({ parte: n }); }; }); });
 // Las pantallas se apuntan en el historial del móvil, para que su botón de atrás funcione igual que «Volver».
 function ir(v, resto) { var e = Object.assign({ v: v }, resto); history.pushState(e, ''); ver(e); }
 function cambiar(v) { var e = { v: v }; history.replaceState(e, ''); ver(e); }
 function volver() { history.back(); }
-history.replaceState({ v: 'inicio' }, '');
+var guardada = history.state && VISTAS.indexOf(history.state.v) >= 0 ? history.state : null;
+if (!guardada || guardada.v === 'listo') { guardada = null; history.replaceState({ v: 'inicio' }, ''); }
+function anotar(que) { ahora = Object.assign({}, ahora, que); history.replaceState(ahora, ''); }
 window.addEventListener('popstate', function (e) { ver(e.state && e.state.v ? e.state : { v: 'inicio' }, true); });
-document.querySelectorAll('.ham:not(.cerrar)').forEach(function (x) { x.onclick = function () { ir('menu'); }; });
+document.querySelectorAll('.ham:not(.cerrar)').forEach(function (x) { x.onclick = function () { ir('menu', { bajo: ahora }); }; });
 document.querySelector('.cerrar').onclick = volver;
-document.querySelector('.casa').onclick = function () { cambiar('inicio'); };
+el('v-menu').onclick = function (e) { if (e.target === el('v-menu')) volver(); };
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ahora.v === 'menu') volver(); });
+document.querySelectorAll('.casa').forEach(function (x) { x.onclick = function () { if (ahora.v === 'menu') cambiar('inicio'); else ir('inicio'); }; });
 document.querySelectorAll('[data-ir]').forEach(function (x) { x.onclick = function () { cambiar(x.dataset.ir); }; });
 // Preguntas de «Quiénes somos»: al abrir una se cierra la anterior.
 document.querySelectorAll('.pregunta').forEach(function (x) {
@@ -263,10 +291,11 @@ function pintarTodas(l) {
   anos.forEach(function (a) {
     var b = crear('button', 'ano', a + '-' + String(a + 1).slice(2));
     b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', a === elegido);
-    b.onclick = function () { elegido = a; el('anos').querySelectorAll('.ano').forEach(function (x) { x.setAttribute('aria-selected', x === b); }); pintarFilas(pasadas); };
+    b.onclick = function () { elegido = a; anotar({ temporada: a }); el('anos').querySelectorAll('.ano').forEach(function (x) { x.setAttribute('aria-selected', x === b); }); pintarFilas(pasadas); };
     el('anos').appendChild(b);
   });
   pintarFilas(pasadas);
+  if (ahora.v === 'pasada') cabecera(todas.filter(function (s) { return s.id === ahora.id; })[0]);
 }
 function pintarFilas(pasadas) {
   el('filas').textContent = '';
@@ -278,14 +307,16 @@ function pintarFilas(pasadas) {
     el('filas').appendChild(b);
   });
 }
+function cabecera(s) {
+  if (!s) return;
+  el('s-n').textContent = 'Sesión ' + s.n; el('s-quien').textContent = s.quien;
+  el('s-fecha').textContent = s.dia % 100 + ' de ' + MESES[mes(s.dia)] + ' de ' + Math.floor(s.dia / 10000);
+}
 // Abre una sesión pasada: primero lo guardado en el móvil y luego lo que contesta Google.
 function abrirPasada(id) {
   var s = todas.filter(function (x) { return x.id === id; })[0], clave = 'pyc-' + id, puesta = false;
   el('v-pasada').dataset.id = id; detalle = '';
-  if (s) {
-    el('s-n').textContent = 'Sesión ' + s.n; el('s-quien').textContent = s.quien;
-    el('s-fecha').textContent = s.dia % 100 + ' de ' + MESES[mes(s.dia)] + ' de ' + Math.floor(s.dia / 10000);
-  }
+  cabecera(s);
   el('s-textos').textContent = el('s-poemas').textContent = 'Cargando';
   try { var g = JSON.parse(localStorage.getItem(clave)); if (g && g.poemas) { pintarPasada(g); puesta = true; } } catch (e) {}
   pedir(null, '?sesion=' + encodeURIComponent(id)).then(function (d) {
@@ -363,6 +394,7 @@ function cargar() {
   });
 }
 cargar();
+if (guardada) ver(guardada, true);
 function limpiar() { el('archivo').value = ''; el('elegido').textContent = 'Elegir archivo'; el('elegido').className = 'caja vacia'; el('aviso').textContent = ''; }
 function decir(t) { el('aviso').textContent = t; el('enviar').disabled = false; el('enviar').textContent = 'Enviar'; }
 el('ir').onclick = function () { ir('sube'); };
