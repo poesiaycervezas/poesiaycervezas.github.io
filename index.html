@@ -20,12 +20,14 @@ h1{font:min(18vw,84px)/.96 K,Arial Black,sans-serif;color:#ffc727;letter-spacing
 h2{font:36px/1.15 G,NB,Arial Black,sans-serif;overflow-wrap:anywhere}
 h3{font:24px/1.2 B,NB,Arial,sans-serif}
 #v-inicio{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
-.azul{background:#2550a4;color:#fff;padding:34px 24px 30px}
-.cuando{font:24px/1.2 B,NB,Arial,sans-serif;margin-top:16px;min-height:29px}
-.parte{flex:1;padding:34px 24px 60px;margin-top:-1px}
+.azul{background:#2550a4;color:#fff;padding:22px 24px 38px}
+.cuando{font:24px/1.2 B,NB,Arial,sans-serif;margin-top:13px;min-height:29px}
+.sitio{font:16px/1.35 M,NM,Arial,sans-serif;margin-top:4px;min-height:22px}
+.parte{flex:1;padding:44px 24px 60px;margin-top:-1px}.parte .boton{margin-top:0}
 .uno{background:#ffc727}.dos{background:#faf9f9}
 .pestanas{display:flex;background:#2550a4}
-.pestana{flex:1;height:54px;border:0;color:#2550a4;font:19px/1.2 B,Arial,sans-serif;cursor:pointer}
+.pestana{display:flex;flex-direction:column;justify-content:flex-start;flex:1 1 0;min-width:0;min-height:62px;border:0;padding:8px 8px 7px 24px;text-align:left;color:#2550a4;font:14px/1.2 M,NM,Arial,sans-serif;cursor:pointer}
+.pestana b{display:block;margin-top:5px;min-height:22px;font:19px/1.15 B,NB,Arial,sans-serif;overflow-wrap:anywhere}
 .pestana.uno{border-radius:0 14px 0 0}.pestana.dos{border-radius:14px 0 0 0}
 .pestana:focus-visible{outline-offset:-6px}
 .boton{display:flex;width:100%;align-items:center;justify-content:center;gap:13px;min-height:66px;border:0;border-radius:33px;background:#2550a4;color:#fff;font:25px/1.1 B,NB,Arial,sans-serif;box-shadow:0 4px 0 #17386f;text-decoration:none;margin-top:16px;padding:8px 16px;cursor:pointer}
@@ -45,7 +47,6 @@ input.caja{cursor:text}.caja::placeholder,.vacia{color:#5b6f9c;opacity:1}
 #archivo{position:absolute;opacity:0;width:1px;height:1px}
 #aviso{font:20px/1.3 B,NB,Arial,sans-serif;min-height:26px;margin-top:20px}
 .texto{margin-top:12px}.abajo .boton{margin-top:14px}#v-listo .boton{margin-top:40px}
-#quien{min-height:41px}
 #v-leer{position:fixed;inset:0;display:flex;flex-direction:column;background:#fff;z-index:2}
 .barra{position:relative;z-index:1;transform-origin:0 0;flex:none;height:40px;background:#2550a4;color:#fff;display:flex;align-items:center;gap:16px;padding:0 18px}
 .barra{transition:opacity .15s}.barra.oculta{opacity:0;transition:none}
@@ -58,10 +59,10 @@ input.caja{cursor:text}.caja::placeholder,.vacia{color:#5b6f9c;opacity:1}
 <body>
 <main>
 <div id="v-inicio">
-  <div class="azul"><h1>Poesía y<br>Cervezas</h1><p class="cuando" id="cuando"></p></div>
-  <div class="pestanas" role="tablist"><button class="pestana uno" id="p1" type="button" role="tab" aria-controls="s1" aria-selected="true">Primera parte</button><button class="pestana dos" id="p2" type="button" role="tab" aria-controls="s2" aria-selected="false">Segunda parte</button></div>
-  <section class="parte uno" id="s1" role="tabpanel" aria-labelledby="p1"><h2 id="quien"></h2><div id="lecturas"></div></section>
-  <section class="parte dos" id="s2" role="tabpanel" aria-labelledby="p2" hidden><h2>Lectura abierta</h2>
+  <div class="azul"><h1>Poesía y<br>Cervezas</h1><p class="cuando" id="cuando"></p><p class="sitio">18:30 h · El Club de los Raros</p></div>
+  <div class="pestanas" role="tablist"><button class="pestana uno" id="p1" type="button" role="tab" aria-controls="s1" aria-selected="true">Primera parte<b id="quien"></b></button><button class="pestana dos" id="p2" type="button" role="tab" aria-controls="s2" aria-selected="false">Segunda parte<b>Lectura abierta</b></button></div>
+  <section class="parte uno" id="s1" role="tabpanel" aria-labelledby="p1"><div id="lecturas"></div></section>
+  <section class="parte dos" id="s2" role="tabpanel" aria-labelledby="p2" hidden>
     <button class="boton" id="ir" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg>Sube tu poema</button>
     <div class="lista"><h3>Poemas subidos</h3><div id="poemas"></div></div>
   </section>
