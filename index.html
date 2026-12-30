@@ -81,12 +81,43 @@ input.caja{cursor:text}.caja::placeholder,.vacia{color:#5b6f9c;opacity:1}
 .casa{position:absolute;left:50%;top:14px;height:48px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;border:0;background:none;color:#ffc727;font:17px/1 G,NB,Arial,sans-serif;white-space:nowrap;padding:0 4px;cursor:pointer}.casa svg{width:15.5px;height:13.7px;flex:none;transform:translateY(-1.8px)}.casa span{padding-top:3px}
 @media(max-width:359px){.casa{font-size:14px}}
 .arriba,#v-pasada .azul{padding-top:14px}.arriba .ham,#v-pasada .azul .ham{top:14px}.tira .volver,.arriba .volver,#v-pasada .volver{display:block;height:48px;padding:1px 12px 0 0;line-height:1;margin:0}.arriba h1,#v-pasada h1{margin-top:12px}
+#nav{display:none}
+/* Ordenador: menú siempre a la vista, las dos partes de la sesión una al lado de la otra y las páginas a lo ancho. */
+@media(min-width:900px){
+:root{--lado:max(56px,calc((100vw - 1180px)/2))}
+main{max-width:none}
+#nav{display:block;position:sticky;top:0;z-index:2;background:#2550a4}#nav>div{display:flex;align-items:center;gap:10px;height:76px;padding:0 var(--lado)}
+#nav button{border:0;background:none;color:#fff;font:20px/1 B,NB,Arial,sans-serif;padding:14px 14px 11px;cursor:pointer;border-radius:8px;white-space:nowrap}#nav button:hover{background:#ffffff1f}#nav .nombre{color:#ffc727;font:25px/1 G,NB,Arial,sans-serif;margin:0 auto 0 -14px}
+#nav button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+#nav [aria-current]{color:#2550a4!important}#nav [data-nav=calendario][aria-current]{background:#ff96bb}#nav [data-nav=sesiones][aria-current]{background:#ffc727}#nav [data-nav=quienes][aria-current]{background:#faf9f9}#nav [data-nav=contacto][aria-current]{background:#95e4aa}
+[data-v=inicio] #nav .nombre{visibility:hidden}[data-v=leer] #nav{display:none}
+.ham,.casa,.tira{display:none!important}
+#v-inicio,#v-pasada{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;min-height:calc(100vh - 76px)}.pagina{min-height:calc(100vh - 76px)}
+.azul,.pestanas{grid-column:1/3}.azul{padding:18px var(--lado) 44px}
+#v-inicio h1{font-size:min(9vw,112px);line-height:1}#v-inicio h1 br{display:none}.pestana{flex:0 0 50%}
+.cuando{font-size:32px;margin-top:18px;min-height:38px}.sitio{font-size:21px;margin-top:6px}
+.pestana{pointer-events:none;padding:22px var(--lado) 0;font-size:18px}.pestana.dos{padding-left:64px}.pestana.uno{border-radius:0 22px 0 0}.pestana.dos{border-radius:22px 0 0 0}.pestana b{font-size:32px;margin-top:6px;min-height:38px}
+#s1[hidden],#s2[hidden],#t1[hidden],#t2[hidden]{display:block!important}
+.parte{margin:0;padding:32px 64px 64px var(--lado)}.parte.dos,#v-pasada .parte.dos{padding:32px var(--lado) 64px 64px}
+.parte .boton{max-width:420px;min-height:70px}.boton{cursor:pointer}.boton:hover{background:#1d448f}.boton.apagado:hover,.boton:disabled:hover{background:#6f6a58}.poema:hover span:first-child,.fila:hover b,.pregunta:hover{text-decoration:underline;text-underline-offset:4px}
+.lista h3{margin:44px 0 10px;font-size:26px}
+.franja{padding:24px var(--lado) 17px}.franja h1{font-size:52px}.cuerpo{padding:44px var(--lado) 56px}
+#dias{columns:3;column-gap:64px}.estacion{font-size:30px;margin-bottom:14px}.estacion:not(:first-child){break-before:column;margin-top:0}.dia{break-inside:avoid;min-height:64px;grid-template-columns:140px 1fr;font-size:20px}.dia b{font-size:22px}.persona{font-size:15.5px}.dia.rosa{padding:14px 12px 10px;margin:0 -12px 6px;min-height:58px}
+.anos{justify-content:flex-start;gap:12px;margin:0 0 20px -8px}.ano{font-size:22px;padding:14px 14px 11px}.ano:not([aria-selected=true]):hover{background:#ffffff1f}
+#filas{columns:2;column-gap:72px}.fila{break-inside:avoid;min-height:74px;font-size:25px}.fila i{font-size:19px;width:76px}.fila .persona{font-size:15.5px}
+#v-quienes .cuerpo{display:grid;grid-template-columns:5fr 6fr;grid-template-rows:auto auto 1fr;column-gap:80px}.entrada{font-size:24px;margin-bottom:22px}.preguntas{grid-column:2;grid-row:1/4;margin:0;align-self:start}.pregunta{min-height:60px;font-size:23px}.preguntas p{font-size:20px}
+#v-contacto .cuerpo{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto) 1fr;column-gap:80px}#v-contacto .fila{grid-column:1}.lugar{grid-column:2;grid-row:1/5;margin:0;padding:40px;align-items:flex-start}.lugar:hover{background:#a9ebba}.lugar b{font-size:46px}.lugar strong{font-size:27px;margin-top:20px}.lugar i{font-size:22px}.lugar svg{width:84px}
+#v-pasada .azul{padding-top:18px}#v-pasada h1{font-size:64px;margin-top:4px}#v-pasada .lista h3{margin-top:0}
+.arriba,.abajo{padding-left:var(--lado);padding-right:var(--lado)}.arriba h1{font-size:64px;margin-top:4px}.abajo>*{max-width:560px}.abajo{padding-top:44px}
+}
+@media(min-width:900px) and (max-width:1199px){#nav>div{gap:0}#nav button{font-size:18px;padding:14px 11px 11px}#nav .nombre{font-size:22px}#dias{column-gap:36px}.dia{grid-template-columns:1fr;gap:2px;margin-bottom:10px;min-height:0}}
 </style>
 </head>
 <body>
+<nav id="nav" aria-label="Menú"><div><button class="nombre" type="button" data-nav="inicio">Poesía y Cervezas</button><button type="button" data-nav="calendario">Calendario</button><button type="button" data-nav="sesiones">Sesiones</button><button type="button" data-nav="quienes">Quiénes somos</button><button type="button" data-nav="contacto">Contacto</button></div></nav>
 <main>
 <div id="v-inicio">
-  <div class="azul"><button class="ham" type="button" aria-label="Abrir el menú"><svg viewBox="0 0 30 30" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M3 7h24M3 15h24M3 23h24"/></svg></button><h1>Poesía y<br>Cervezas</h1><p class="cuando" id="cuando"></p><p class="sitio">18:30 h · El Club de los Raros</p></div>
+  <div class="azul"><button class="ham" type="button" aria-label="Abrir el menú"><svg viewBox="0 0 30 30" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M3 7h24M3 15h24M3 23h24"/></svg></button><h1>Poesía y <br>Cervezas</h1><p class="cuando" id="cuando"></p><p class="sitio">18:30 h · El Club de los Raros</p></div>
   <div class="pestanas" role="tablist"><button class="pestana uno" id="p1" type="button" role="tab" aria-controls="s1" aria-selected="true">Primera parte<b id="quien"></b></button><button class="pestana dos" id="p2" type="button" role="tab" aria-controls="s2" aria-selected="false">Segunda parte<b>Lectura abierta</b></button></div>
   <section class="parte uno" id="s1" role="tabpanel" aria-labelledby="p1"><div id="lecturas"></div></section>
   <section class="parte dos" id="s2" role="tabpanel" aria-labelledby="p2" hidden>
@@ -126,6 +157,13 @@ function el(id) { return document.getElementById(id); }
 var VISTAS = ['inicio', 'menu', 'calendario', 'sesiones', 'pasada', 'quienes', 'contacto', 'sube', 'listo', 'leer'];
 var ahora = { v: 'inicio' }, alturas = {}, aPoemas = false;
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+// Señala en el menú del ordenador la página en la que se está.
+function marcar(v) {
+  document.body.dataset.v = v;
+  document.querySelectorAll('[data-nav]').forEach(function (x) {
+    if (x.dataset.nav === (v === 'pasada' ? 'sesiones' : v)) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current');
+  });
+}
 function mismo(e) { return e.v + (e.id || ''); }
 // Al volver o al actualizar la página, deja la pestaña y la temporada que estaban elegidas.
 function reponer(e) {
@@ -146,6 +184,7 @@ function ver(e, atras) {
   ahora = e;
   VISTAS.forEach(function (v) { el('v-' + v).hidden = v !== e.v && !(bajo && v === bajo.v); el('v-' + v).inert = !!bajo && v !== 'menu'; });
   document.body.style.overflow = bajo ? 'hidden' : '';
+  marcar(e.v);
   if (bajo) return;
   if (e.v === 'leer' && ojo && !mirando) { antesOjo = ''; pegar(); mirar(); }
   if (e.v === 'inicio' && aPoemas) el('poemas').scrollIntoView({ block: 'center' });
@@ -200,6 +239,8 @@ el('v-menu').onclick = function (e) { if (e.target === el('v-menu')) volver(); }
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ahora.v === 'menu') volver(); });
 document.querySelectorAll('.casa').forEach(function (x) { x.onclick = function () { if (ahora.v === 'menu') cambiar('inicio'); else ir('inicio'); }; });
 document.querySelectorAll('[data-ir]').forEach(function (x) { x.onclick = function () { cambiar(x.dataset.ir); }; });
+marcar('inicio');
+document.querySelectorAll('[data-nav]').forEach(function (x) { x.onclick = function () { if (ahora.v !== x.dataset.nav) ir(x.dataset.nav); }; });
 // Preguntas de «Quiénes somos»: al abrir una se cierra la anterior.
 document.querySelectorAll('.pregunta').forEach(function (x) {
   x.onclick = function () {
